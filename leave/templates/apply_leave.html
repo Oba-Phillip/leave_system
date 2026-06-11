@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Apply for Leave</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        <label>Reason Type</label><br>
+        {{ form.reason_choice }}
+    </p>
+
+    <p>
+        <label>If Other, type reason</label><br>
+        {{ form.custom_reason }}
+    </p>
+
+    <p>
+        <label>Start Date</label><br>
+        {{ form.start_date }}
+    </p>
+
+    <p>
+        <label>End Date</label><br>
+        {{ form.end_date }}
+    </p>
+
+    <button type="submit">Submit Leave</button>
+</form>
+
+{% endblock %}

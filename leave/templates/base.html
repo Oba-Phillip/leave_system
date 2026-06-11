@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        /* TOP NAVBAR */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* LAYOUT */
+        .wrapper {
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            background: #34495e;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #1abc9c;
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .approve { background: green; }
+        .reject { background: red; }
+        .pending { color: orange; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    Leave Management System
+</div>
+
+<div class="wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Menu</h3>
+
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/apply/">Apply Leave</a>
+        <a href="/my-leaves/">My Leaves</a>
+        <a href="/hr-dashboard/">HR Dashboard</a>
+        <a href="/calendar/">Calendar</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

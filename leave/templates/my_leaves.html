@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Leave Requests</h2>
+
+{% for leave in leaves %}
+    <div class="card">
+
+        <p><b>Reason:</b> {{ leave.get_reason }}</p>
+
+        <p><b>Status:</b>
+            {% if leave.status == "PENDING" %}
+                <span class="pending">Pending</span>
+            {% elif leave.status == "APPROVED" %}
+                <span class="approved">Approved</span>
+            {% else %}
+                <span class="rejected">Rejected</span>
+            {% endif %}
+        </p>
+
+        <p><b>Start:</b> {{ leave.start_date }}</p>
+        <p><b>End:</b> {{ leave.end_date }}</p>
+
+    </div>
+
+{% empty %}
+    <p>No leave requests found.</p>
+{% endfor %}
+
+{% endblock %}

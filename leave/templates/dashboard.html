@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Welcome, {{ user.username }}</h2>
+
+<p>You are logged in successfully.</p>
+
+<hr>
+
+<h3>Total Leaves: {{ total }}</h3>
+<h3>Pending Leaves: {{ pending }}</h3>
+
+{% endblock %}

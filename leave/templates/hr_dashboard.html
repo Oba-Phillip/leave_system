@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .hr-dashboard-card { background: #fff; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .hr-dashboard-actions a { padding: 5px 10px; border-radius: 5px; color: #fff; text-decoration: none; display: inline-block; margin-right: 8px; }
+  .hr-approve { background: green; }
+  .hr-reject { background: red; }
+  .status-pending { color: orange; }
+  .status-approved { color: green; }
+  .status-rejected { color: red; }
+</style>
+
+<h2>HR Dashboard</h2>
+
+{% for leave in leaves %}
+<div class="hr-dashboard-card">
+
+    <p><b>Employee:</b> {{ leave.employee.username }}</p>
+    <p><b>Reason:</b> {{ leave.get_reason }}</p>
+    <p><b>Dates:</b> {{ leave.start_date }} - {{ leave.end_date }}</p>
+
+    <p>
+        <b>Status:</b>
+        {% if leave.status == "PENDING" %}
+            <span class="status-pending">Pending</span>
+        {% elif leave.status == "APPROVED" %}
+            <span class="status-approved">Approved</span>
+        {% else %}
+            <span class="status-rejected">Rejected</span>
+        {% endif %}
+    </p>
+
+    <div class="hr-dashboard-actions">
+        <a class="hr-approve" href="/approve/{{ leave.id }}">Approve</a>
+        <a class="hr-reject" href="/reject/{{ leave.id }}">Reject</a>
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}
